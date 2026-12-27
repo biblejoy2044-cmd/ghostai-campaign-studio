@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## GhostAi architecture
+- Use TanStack Start authenticated server functions and Lovable Cloud RLS for all private operations; the platform uses managed Lovable Auth identities, not auth.users.
+- Keep deterministic commercial rules in src/lib/ghost-rules.ts and sender rules in src/lib/sending-rules.ts, and atomic campaign/template writes in database RPCs to avoid partially saved data.
+- Never call generative AI APIs or simulate provider sends. The sender address belongs to each campaign (campaigns.sender); there is no global sender, SMTP settings screen or OAuth. A sender counts as authorized only after the provider accepts a real login; the backend then encrypts the app password with SMTP_CREDENTIALS_KEY into the service-role-only smtp_credentials table, one row per user and sender. Never return or log credentials.
+- Sending claims are atomic and confirmation recording is service-only; inconclusive provider results remain in sending state to prevent duplicate delivery.
+- Theme is a `dark` class on <html>, set before paint from localStorage and mirrored to app_settings.theme; dark-surface components use the --ink and --on-dark tokens so they stay dark in both themes.

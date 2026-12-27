@@ -1,0 +1,8 @@
+{
+  "appName": "GhostAi",
+  "theme": {
+    "light": { "background": "#ffffff", "foreground": "#1c1d21", "primary": "#1c1d21", "primaryForeground": "#ffffff" },
+    "dark": { "background": "#26272b", "foreground": "#f2f2f3", "primary": "#e6e7ea", "primaryForeground": "#1c1d21" },
+    "radiusPx": 10
+  }
+}
